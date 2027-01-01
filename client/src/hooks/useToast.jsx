@@ -22,19 +22,24 @@ export function ToastProvider({ children }) {
     [removeToast]
   );
 
-  const value = useMemo(
-    () => ({
-      toasts,
-      removeToast,
-      toast: {
-        success: (msg, duration) => addToast(msg, 'success', duration),
-        error: (msg, duration = 5500) => addToast(msg, 'error', duration),
-        info: (msg, duration) => addToast(msg, 'info', duration),
-        warning: (msg, duration) => addToast(msg, 'warning', duration),
-      },
-    }),
-    [toasts, addToast, removeToast]
-  );
+const toast = useMemo(
+  () => ({
+    success: (msg, duration) => addToast(msg, 'success', duration),
+    error: (msg, duration = 5500) => addToast(msg, 'error', duration),
+    info: (msg, duration) => addToast(msg, 'info', duration),
+    warning: (msg, duration) => addToast(msg, 'warning', duration),
+  }),
+  [addToast]
+);
+
+const value = useMemo(
+  () => ({
+    toasts,
+    removeToast,
+    toast,
+  }),
+  [toasts, removeToast, toast]
+);
 
   return <ToastContext.Provider value={value}>{children}</ToastContext.Provider>;
 }
